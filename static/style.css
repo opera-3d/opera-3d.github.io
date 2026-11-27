@@ -92,3 +92,81 @@ table.evidence{font-size:12px}.tabs .choice span{display:none}}
 .button-soon{gap:7px!important;border-color:#b9b6ab}.button-soon small{font-size:.78em;font-weight:400;letter-spacing:.02em;margin:0;opacity:.9;font-style:italic}
 .hero-v3 .hero-actions .button-soon{padding:8px 16px}
 .hero-v3 .hero-teaser img{cursor:default}
+
+/* ---- 2026-11-28: wider canvas, diagram + explanation rows, calmer cards, scroll effects ---- */
+:root{--max:1320px;--c-target:#1f7a6a;--c-gpam:#b85f1f;--c-disc:#bf3b2b;--c-backbone:#6a5fa8;--shadow:0 1px 2px rgba(37,40,32,.05),0 16px 32px -20px rgba(37,40,32,.28)}
+html{scroll-padding-top:74px}
+/* reading progress and sticky navigation with the current section marked */
+.scroll-progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;pointer-events:none}
+.scroll-progress span{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent)}
+.nav{position:sticky;top:0;z-index:40;background:rgba(249,248,244,.88);-webkit-backdrop-filter:saturate(1.3) blur(12px);backdrop-filter:saturate(1.3) blur(12px);transition:box-shadow .25s}
+.nav.scrolled{box-shadow:0 8px 20px -16px rgba(37,40,32,.45)}
+.nav nav a{position:relative;padding:6px 0;transition:color .2s}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+.nav nav a[aria-current="true"]{color:var(--accent)}.nav nav a[aria-current="true"]::after{transform:scaleX(1)}
+/* motivation: lead paragraph, figure, one note under each half of the figure */
+.lead-text{max-width:920px;font-size:17px;line-height:1.75;color:#454a40;margin-bottom:28px}
+.pair-notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);margin-top:20px}
+.pair-notes article{border-top:2px solid var(--ink);padding-top:14px}
+.pair-notes h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.section .pair-notes p{font-size:14px;line-height:1.7;color:var(--muted);text-align:left;hyphens:none}
+/* a diagram on the left, its explanation on the right */
+.paper-figure{box-shadow:var(--shadow)}
+.explain{--fig:1.55fr;display:grid;grid-template-columns:minmax(0,var(--fig)) minmax(0,1fr);gap:clamp(24px,3vw,46px);align-items:start;margin-top:26px}
+.explain.square-fig{--fig:1.25fr}
+.explain>.paper-figure{position:sticky;top:78px}
+.kicker{font:600 10px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.explain-copy>h3{font-family:Georgia,'Times New Roman',serif;font-size:clamp(20px,1.75vw,25px);line-height:1.25;letter-spacing:-.015em;margin-bottom:12px}
+.explain .explain-copy p{text-align:left;hyphens:none;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.explain .explain-copy p+p{margin-top:10px}
+.explain .explain-copy p.kicker{font-size:10px;line-height:1.3;color:var(--accent)}
+.explain .explain-copy p.lead{color:#454a40;font-size:15.5px;margin-bottom:20px}
+.explain .explain-copy p strong{color:var(--ink);font-weight:600}
+.explain .explain-copy p.after{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px}
+.explain .explain-copy p.cta{margin-top:20px}.explain-copy .button{text-decoration:none;gap:14px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{position:relative;padding:0 0 16px 38px;counter-increment:step}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--dot,var(--accent));color:#fff;font:700 11px/24px Arial,Helvetica,sans-serif;text-align:center}
+.steps li::after{content:"";position:absolute;left:11.5px;top:29px;bottom:5px;width:1px;background:var(--line)}
+.steps li:last-child{padding-bottom:0}.steps li:last-child::after{display:none}
+.steps h4{margin:0 0 3px;font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}
+.explain .steps p{font-size:13.5px;line-height:1.65}
+/* enlarge affordance on every zoomable figure */
+.zoom{position:relative}
+.zoom-hint{position:absolute;right:12px;bottom:12px;font:600 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.04em;color:#fff;background:rgba(37,40,32,.82);padding:7px 11px;border-radius:20px;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.zoom:hover .zoom-hint,.zoom:focus-visible .zoom-hint{opacity:1;transform:none}
+@media(hover:none){.zoom-hint{opacity:.9;transform:none}}
+/* cards */
+.sub{margin:52px 0 16px}
+.method-cards{gap:22px;margin-top:0}
+.method-cards article{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px 24px;transition:transform .25s,box-shadow .25s}
+.method-cards article:hover,.paradigm-grid article:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.method-cards .step{font:600 10px/1.3 Arial,Helvetica,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.method-cards h3{font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.3;margin:10px 0 8px}
+.section .method-cards p{font-size:13.5px;line-height:1.7;text-align:left;hyphens:none}
+.paradigm-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.paradigm-grid article{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:24px 28px 14px;transition:transform .25s,box-shadow .25s}
+.paradigm-grid h3{font-family:Georgia,'Times New Roman',serif;font-size:21px;line-height:1.25;margin:0 0 10px}
+.section .paradigm-grid p.lead{font-size:14.5px;line-height:1.7;color:#454a40;text-align:left;hyphens:none;margin-bottom:12px}
+.paradigm-grid ul{margin:0;padding:0;list-style:none}
+.paradigm-grid li{position:relative;padding:11px 0 11px 18px;border-top:1px solid #eeede6;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.paradigm-grid li::before{content:"";position:absolute;left:0;top:20px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.paradigm-grid li strong{color:var(--ink);font-weight:600}
+/* back to top */
+.to-top{position:fixed;right:22px;bottom:22px;z-index:45;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink);font-size:17px;line-height:1;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s,background .2s,color .2s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}.to-top:hover{background:var(--ink);color:#fff}
+@media(max-width:1000px){.explain{grid-template-columns:1fr}.explain>.paper-figure{position:static}.paradigm-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.nav{position:static}.pair-notes{grid-template-columns:1fr;gap:18px}.lead-text{font-size:15px}.to-top{right:14px;bottom:14px}.sub{margin-top:38px}.paradigm-grid article{padding:20px 20px 10px}}
+/* scroll effects: the first screen rises in once; later blocks are revealed as they enter the viewport (class added by motion.js only) */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.hero-v3>*{animation:rise .65s cubic-bezier(.2,.7,.2,1) both}.hero-v3>:nth-child(2){animation-delay:.05s}.hero-v3>:nth-child(3){animation-delay:.1s}.hero-v3>:nth-child(4){animation-delay:.16s}.hero-v3>:nth-child(5){animation-delay:.22s}.hero-v3>:nth-child(6){animation-delay:.28s}dialog[open]{animation:rise .25s ease both}}
+:root .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+:root .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){:root .reveal{opacity:1;transform:none}}
+@media print{:root .reveal{opacity:1;transform:none}.scroll-progress,.to-top,.nav{display:none}}
+/* the hero paragraph is one line longer with the manuscript wording: keep title, paragraph and whole teaser on the first laptop screen */
+@media(min-width:761px){.hero-v3 .hero-teaser{width:min(100%,1040px,calc((100svh - 400px)*1.7768))!important}}
+/* when the diagram is taller than its explanation, the explanation stays in view while the diagram scrolls */
+@media(min-width:1001px){.explain>.explain-copy{position:sticky;top:86px}}
+/* phones: justified text leaves wide gaps in narrow columns */
+@media(max-width:760px){p:not(.eyebrow):not(.method-ending),.paper-figure>figcaption{text-align:left;hyphens:none}}

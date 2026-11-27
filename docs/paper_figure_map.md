@@ -63,16 +63,31 @@ The paper has 14 figures in total; all 14 are exported.
 - Small embedded thumbnails (e.g. lion icons in Figures 3-9, 205-308 px sources) are soft at full export size; text
   and line work are vector and sharp.
 
-## Update, 28 Nov 2026: method figures replaced by owner-supplied files
+## Update, 28 Nov 2026: method figure and figure numbering
 
-The three method figures of the Approach section now come from owner-supplied PDFs (Canva exports of 27 Nov 2026), rendered as the full page at 2900 px wide with PyMuPDF and stored as lossless WebP. Nothing was cropped, redrawn or retouched.
+Owner decisions of 28 Nov 2026, in order:
+
+1. The method figures were replaced by owner-supplied PDFs (Canva exports of 27 Nov 2026): `1.pdf` general framework, `2.pdf` multiview diffusion, `3.pdf` native 3D flow matching.
+2. The Approach section then keeps **only the general framework diagram**; the diffusion and flow-matching diagrams are removed from the page, and the two paradigms are described in text.
+
+What is on the page now:
 
 | Slot on the page | Source file | sha256 (first 16) | Exported file | Pixel size |
 |---|---|---|---|---|
-| General framework | `1.pdf` | `e0c3f277c193be51` | `fig05_unified_v2.webp` | 2900 x 1725 |
-| Multiview diffusion | `2.pdf` | `fdb16fc5017f0b95` | `fig06_diffusion_v2.webp` | 2900 x 1497 |
-| Native 3D flow matching | `3.pdf` | `b9fd478655548e97` | `fig08_flow_v2.webp` | 2900 x 1971 |
+| General framework (Approach) | `1.pdf` | `e0c3f277c193be51` | `fig05_unified_v2.webp` | 2900 x 1725 |
 
-- The earlier exports `fig05_unified.webp`, `fig06_diffusion.webp` and `fig08_flow.webp` (rows 5, 6 and 8 above) are replaced.
-- `fig07_diffusion_detail.webp` and `fig09_flow_detail.webp` (rows 7 and 9) are removed from the page: the new diffusion and flow figures already contain the guided-step and guidance-detail panels, in the current notation.
-- The captions of these three figures no longer state a figure number, because the numbering of the current manuscript was not verified against these files.
+- Rendered as the full page at 2900 px wide with PyMuPDF, lossless WebP; nothing cropped, redrawn or retouched.
+- Removed from the page and from the repository (they remain in the Git history): `fig05_unified.webp`, `fig06_diffusion.webp`, `fig07_diffusion_detail.webp`, `fig08_flow.webp`, `fig09_flow_detail.webp`, and the short-lived `fig06_diffusion_v2.webp`, `fig08_flow_v2.webp`.
+
+Figure and table numbers quoted on the page follow the current manuscript (`CVIU/main.tex`, main body, counted in source order on 28 Nov 2026):
+
+| On the page | Manuscript |
+|---|---|
+| Motivation figure | Figure 2, "Instance fidelity errors in existing generative backbones." |
+| General framework | Figure 3, "Perceptual alignment and guidance in OPERA." |
+| Diffusion components (one object, six views) | Figure 6, "Effects of perceptual guidance on multi-view generation." |
+| Flow components | Figure 8, "Qualitative results with TRELLIS.2." |
+| Cross-domain examples | Figure 9, "Qualitative cross-domain results." |
+| Evidence tables | Tables 1, 6, 7, 8 and 10 (unchanged) |
+
+The image files of the motivation, components and cross-domain figures were not regenerated on 28 Nov; only their captions and numbers were aligned with the manuscript.

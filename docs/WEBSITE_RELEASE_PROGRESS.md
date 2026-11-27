@@ -6,7 +6,11 @@ Last update: 2026-11-19, after the gallery rebuild. Live site: https://opera-3d.
 
 ## Update, 28 Nov 2026
 
-The three method figures of the Approach section (general framework, multiview diffusion, native 3D flow matching) were replaced by the owner-supplied `1.pdf`, `2.pdf` and `3.pdf`. The two expandable detail figures were removed because the new figures contain those panels. Hero, gallery, evidence and all other sections are unchanged. Details: `docs/paper_figure_map.md`.
+- **Wording** follows the current manuscript (`CVIU/main.tex`): title "Learning Perceptual Alignment to Guide Single-Image 3D Generation", hero paragraph, motivation, approach, components, cross-domain text. Authors are **not** shown: the navigation still says "Anonymous supplement".
+- **Approach** shows only the general framework diagram (owner-supplied `1.pdf`), with a numbered explanation on its right; the diffusion and flow-matching diagrams were removed on the owner's instruction and the two paradigms are described in text.
+- **Layout and scroll effects:** wider page, diagram-left / explanation-right rows for the framework, components and cross-domain figures, sticky navigation with the current section, reading-progress bar, reveal-on-scroll, back-to-top.
+- **Checked against the manuscript:** all evidence numbers on the page are present in its tables; figure numbers updated to its order (2, 3, 6, 8, 9); table numbers unchanged.
+- Gallery, hero buttons, Sketchfab models and evidence tables are unchanged. Details: `docs/paper_figure_map.md`, `docs/WEBSITE_PLAN.md`.
 
 ## Summary
 
