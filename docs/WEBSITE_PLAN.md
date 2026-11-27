@@ -106,3 +106,4 @@ These override the corresponding lines above.
 - **Student release:** `Dyrekk/opera-cross-domain-120` at revision `743c809ab8ab` fills missing arms; its TRELLIS.2 stock mesh is preferred as the baseline where the object exists; every other existing result is kept.
 - **Flow gallery:** Era3D is not listed in the flow-matching branch; the ground truth is a fixed third viewer.
 - **Progress:** `docs/WEBSITE_RELEASE_PROGRESS.md`.
+- **Method figures (28 Nov 2026):** the general, diffusion and flow figures of the Approach section are the owner-supplied `1.pdf`, `2.pdf`, `3.pdf`; the two expandable detail figures are removed because the new figures include those panels. See `docs/paper_figure_map.md`.

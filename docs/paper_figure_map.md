@@ -62,3 +62,17 @@ The paper has 14 figures in total; all 14 are exported.
   1672 px wide, so the 2939 px export is upsampled in that region. Labels are vector and crisp.
 - Small embedded thumbnails (e.g. lion icons in Figures 3-9, 205-308 px sources) are soft at full export size; text
   and line work are vector and sharp.
+
+## Update, 28 Nov 2026: method figures replaced by owner-supplied files
+
+The three method figures of the Approach section now come from owner-supplied PDFs (Canva exports of 27 Nov 2026), rendered as the full page at 2900 px wide with PyMuPDF and stored as lossless WebP. Nothing was cropped, redrawn or retouched.
+
+| Slot on the page | Source file | sha256 (first 16) | Exported file | Pixel size |
+|---|---|---|---|---|
+| General framework | `1.pdf` | `e0c3f277c193be51` | `fig05_unified_v2.webp` | 2900 x 1725 |
+| Multiview diffusion | `2.pdf` | `fdb16fc5017f0b95` | `fig06_diffusion_v2.webp` | 2900 x 1497 |
+| Native 3D flow matching | `3.pdf` | `b9fd478655548e97` | `fig08_flow_v2.webp` | 2900 x 1971 |
+
+- The earlier exports `fig05_unified.webp`, `fig06_diffusion.webp` and `fig08_flow.webp` (rows 5, 6 and 8 above) are replaced.
+- `fig07_diffusion_detail.webp` and `fig09_flow_detail.webp` (rows 7 and 9) are removed from the page: the new diffusion and flow figures already contain the guided-step and guidance-detail panels, in the current notation.
+- The captions of these three figures no longer state a figure number, because the numbering of the current manuscript was not verified against these files.

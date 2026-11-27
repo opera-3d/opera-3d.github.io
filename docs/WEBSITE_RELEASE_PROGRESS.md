@@ -4,6 +4,10 @@ Owner steering of 19 Nov 2026 (via Codex). Every statement describes what is on 
 
 Last update: 2026-11-19, after the gallery rebuild. Live site: https://opera-3d.github.io
 
+## Update, 28 Nov 2026
+
+The three method figures of the Approach section (general framework, multiview diffusion, native 3D flow matching) were replaced by the owner-supplied `1.pdf`, `2.pdf` and `3.pdf`. The two expandable detail figures were removed because the new figures contain those panels. Hero, gallery, evidence and all other sections are unchanged. Details: `docs/paper_figure_map.md`.
+
 ## Summary
 
 | part | status |
