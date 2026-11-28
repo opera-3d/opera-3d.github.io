@@ -172,3 +172,14 @@ html{scroll-padding-top:74px}
 @media(max-width:760px){p:not(.eyebrow):not(.method-ending),.paper-figure>figcaption{text-align:left;hyphens:none}}
 /* short paragraphs beside a section heading: justified text left wide gaps between words */
 .section .section-head>p,.explore .section-head>p{text-align:left;hyphens:none}
+/* ---- authors under the title (28 Nov 2026) ---- */
+.hero-authors{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 24px;margin-top:10px;font-size:15.5px;color:var(--ink)}
+.hero-affiliations{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:4px;font-size:12px;color:var(--muted)}
+.hero-authors sup,.hero-affiliations sup{font-size:.68em;line-height:0;color:var(--accent)}.hero-authors sup{margin-left:1px}.hero-affiliations sup{margin-right:2px}
+@media(prefers-reduced-motion:no-preference){.hero-v3>:nth-child(7){animation-delay:.34s}.hero-v3>:nth-child(8){animation-delay:.4s}}
+@media(max-width:760px){.hero-authors{font-size:14.5px;gap:2px 16px}.hero-affiliations{font-size:11.5px;gap:0 14px}}
+/* ---- Explore 3D loads its viewers automatically: no load / unload buttons (28 Nov 2026) ---- */
+#load-model,#stop-model{display:none!important}
+/* two more lines in the hero (authors, affiliations): keep the whole teaser on the first laptop screen */
+@media(min-width:761px){.hero-v3 .hero-teaser{width:min(100%,1040px,calc((100svh - 462px)*1.7768))!important}}
+@media(max-width:760px){.hero-affiliations{flex-direction:column;align-items:center;gap:1px}.hero-affiliations span{text-align:center}}

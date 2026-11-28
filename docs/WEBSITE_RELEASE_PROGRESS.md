@@ -6,7 +6,9 @@ Last update: 2026-11-19, after the gallery rebuild. Live site: https://opera-3d.
 
 ## Update, 28 Nov 2026
 
-- **Wording** follows the current manuscript (`CVIU/main.tex`): title "Learning Perceptual Alignment to Guide Single-Image 3D Generation", hero paragraph, motivation, approach, components, cross-domain text. Authors are **not** shown: the navigation still says "Anonymous supplement".
+- **Wording** follows the current manuscript (`CVIU/main.tex`): title "Learning Perceptual Alignment to Guide Single-Image 3D Generation", hero paragraph, motivation, approach, components, cross-domain text.
+- **Authors** and affiliations from the manuscript are shown under the title (owner's instruction); no e-mail address is published.
+- **Explore 3D** loads its viewers automatically, without a button. **Resources** section removed.
 - **Approach** shows only the general framework diagram (owner-supplied `1.pdf`), with a numbered explanation on its right; the diffusion and flow-matching diagrams, the intro paragraph of the section and the two rows of text cards (perceptual targets, two paradigms) were removed on the owner's instruction.
 - **Layout and scroll effects:** wider page, diagram-left / explanation-right rows for the framework, components and cross-domain figures, sticky navigation with the current section, reading-progress bar, reveal-on-scroll, back-to-top.
 - **Checked against the manuscript:** all evidence numbers on the page are present in its tables; figure numbers updated to its order (2, 3, 6, 8, 9); table numbers unchanged.

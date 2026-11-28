@@ -6,23 +6,26 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="OPERA guides pretrained single-image 3D generators with perceptual knowledge: lightweight alignment modules map generative representations to perceptual targets, and their discrepancy guides sampling for multiview diffusion and native 3D flow matching.">
+  <meta name="author" content="Y Huynh, Duc Thanh Nguyen, Dinh Bao Duy Pham, Water Tran, Mohamed Abdelrazek">
   <meta name="color-scheme" content="light">
   <title>OPERA · Learning Perceptual Alignment to Guide Single-Image 3D Generation</title>
   <link rel="icon" href="static/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="static/style.css?v=20261128b">
+  <link rel="stylesheet" href="static/style.css?v=20261128d">
   <script src="static/app.js?v=20261117" defer></script>
-  <script src="static/gallery.js?v=20261119b" defer></script>
+  <script src="static/gallery.js?v=20261128c" defer></script>
   <script src="static/motion.js?v=20261128a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
-<header class="nav"><a class="wordmark" href="#">OPERA<span class="mark">✳</span></a><nav aria-label="Main navigation"><a href="#motivation">Motivation</a><a href="#method">Approach</a><a href="#explore">Explore 3D</a><a href="#components">Components</a><a href="#evidence">Evidence</a><a href="#resources">Resources</a></nav><span class="edition">Anonymous supplement</span></header>
+<header class="nav"><a class="wordmark" href="#">OPERA<span class="mark">✳</span></a><nav aria-label="Main navigation"><a href="#motivation">Motivation</a><a href="#method">Approach</a><a href="#explore">Explore 3D</a><a href="#components">Components</a><a href="#evidence">Evidence</a></nav><span class="edition">Project page</span></header>
 <main id="main">
   <section class="hero hero-v3 wrap">
     <p class="eyebrow">PERCEPTION → GENERATION</p>
     <h1>OPERA</h1>
     <h2>Learning Perceptual Alignment to Guide Single-Image 3D Generation</h2>
+    <p class="hero-authors"><span>Y Huynh<sup>1</sup></span><span>Duc Thanh Nguyen<sup>2</sup></span><span>Dinh Bao Duy Pham<sup>2</sup></span><span>Water Tran<sup>3</sup></span><span>Mohamed Abdelrazek<sup>1</sup></span></p>
+    <p class="hero-affiliations"><span><sup>1</sup>Applied Artificial Intelligence Initiative, Deakin University, Australia</span><span><sup>2</sup>School of Information Technology, Deakin University, Australia</span><span><sup>3</sup>School of Communication and Design, RMIT University, Australia</span></p>
     <p class="hero-abstract">We propose OPERA, a unified framework for perceptually guided 3D generation. A lightweight generation–perception alignment module (GPAM) maps intermediate generative representations to perceptual representations, and discrepancies between its predictions and perceptual targets extracted from the input image guide the sampling trajectory. We instantiate OPERA on Era3D for multiview diffusion and TRELLIS.2 for native 3D flow matching, using gradient-based denoising guidance and velocity guidance, respectively. Only the alignment modules are trained; both generators and the perception models remain frozen.</p>
     <div class="hero-actions"><a class="button" href="#explore">Explore 3D <span aria-hidden="true">↓</span></a><span class="button button-soon" role="link" aria-disabled="true" title="The paper is not public yet">Paper <small>coming soon</small></span><span class="button button-soon" role="link" aria-disabled="true" title="The code is not public yet">Code <small>coming soon</small></span></div>
     <figure class="hero-teaser"><img src="static/images/teaser_v2_1600.webp" alt="OPERA teaser: a museum scene with plinths labelled Archaeology, Medical, Art and Biology carrying a Triceratops and a mammoth skeleton, an anatomical skeleton, statues, a tortoise and corals around the word OPERA." width="1600" height="901" fetchpriority="high"></figure>
@@ -56,14 +59,14 @@
         <div class="fg-head"><h3 class="fg-name"></h3><p class="fg-credit"></p><span class="fg-links"><a class="text-button fg-source" target="_blank" rel="noopener noreferrer" hidden>Source ↗</a><a class="text-button fg-native" target="_blank" rel="noopener noreferrer" hidden>Full research gallery ↗</a></span></div>
         <div class="fg-compare">
           <figure class="viewer-input fg-input"><figcaption>Input image <span>the only image every method sees</span></figcaption><img alt="" loading="lazy"></figure>
-          <div class="fg-viewer viewer-output" data-slot="a"><div class="viewer-heading"><label class="fg-select"><span class="sr">Method shown in the first viewer</span><select aria-label="Method shown in the first viewer"></select></label><span class="fg-actions"><button class="text-button fg-full">Fullscreen</button><button class="text-button fg-unload" hidden>Unload</button></span></div>
-        <div class="viewer-stage"><div class="viewer-cover"><img alt="" loading="lazy"><button class="button">Load interactive 3D ↗</button><p></p></div><iframe allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer" hidden></iframe></div>
+          <div class="fg-viewer viewer-output" data-slot="a"><div class="viewer-heading"><label class="fg-select"><span class="sr">Method shown in the first viewer</span><select aria-label="Method shown in the first viewer"></select></label><span class="fg-actions"><button class="text-button fg-full">Fullscreen</button></span></div>
+        <div class="viewer-stage"><div class="viewer-cover"><img alt="" loading="lazy"><p></p></div><iframe allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer" hidden></iframe></div>
         <div class="fg-foot"><span class="fg-method-note"></span><a class="text-button fg-link" target="_blank" rel="noopener noreferrer" hidden>Open on Sketchfab ↗</a></div></div>
-          <div class="fg-viewer viewer-output" data-slot="b"><div class="viewer-heading"><label class="fg-select"><span class="sr">Method shown in the second viewer</span><select aria-label="Method shown in the second viewer"></select></label><span class="fg-actions"><button class="text-button fg-full">Fullscreen</button><button class="text-button fg-unload" hidden>Unload</button></span></div>
-        <div class="viewer-stage"><div class="viewer-cover"><img alt="" loading="lazy"><button class="button">Load interactive 3D ↗</button><p></p></div><iframe allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer" hidden></iframe></div>
+          <div class="fg-viewer viewer-output" data-slot="b"><div class="viewer-heading"><label class="fg-select"><span class="sr">Method shown in the second viewer</span><select aria-label="Method shown in the second viewer"></select></label><span class="fg-actions"><button class="text-button fg-full">Fullscreen</button></span></div>
+        <div class="viewer-stage"><div class="viewer-cover"><img alt="" loading="lazy"><p></p></div><iframe allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer" hidden></iframe></div>
         <div class="fg-foot"><span class="fg-method-note"></span><a class="text-button fg-link" target="_blank" rel="noopener noreferrer" hidden>Open on Sketchfab ↗</a></div></div>
-          <div class="fg-viewer fg-gt viewer-output" data-slot="gt"><div class="viewer-heading"><span class="fg-gt-title">Ground truth <small>reference, not a generated result</small></span><span class="fg-actions"><button class="text-button fg-full">Fullscreen</button><button class="text-button fg-unload" hidden>Unload</button></span></div>
-        <div class="viewer-stage"><div class="viewer-cover"><img alt="" loading="lazy"><button class="button">Load interactive 3D ↗</button><p></p></div><iframe allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer" hidden></iframe></div>
+          <div class="fg-viewer fg-gt viewer-output" data-slot="gt"><div class="viewer-heading"><span class="fg-gt-title">Ground truth <small>reference, not a generated result</small></span><span class="fg-actions"><button class="text-button fg-full">Fullscreen</button></span></div>
+        <div class="viewer-stage"><div class="viewer-cover"><img alt="" loading="lazy"><p></p></div><iframe allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer" hidden></iframe></div>
         <div class="fg-foot"><span class="fg-method-note"></span><a class="text-button fg-link" target="_blank" rel="noopener noreferrer" hidden>Open on Sketchfab ↗</a></div></div>
           <div class="fg-linkonly viewer-output"><div class="viewer-cover"><span class="viewer-orbit" aria-hidden="true">↻</span><h3>Shown in the cross-domain gallery</h3><p>The original outputs for this object are not hosted on this page yet.</p><a class="button" target="_blank" rel="noopener noreferrer">Open in the cross-domain gallery ↗</a></div></div>
         </div>
@@ -158,17 +161,8 @@
     <div class="choice-row" role="group" aria-label="Choose a dataset"><button class="choice active" data-dataset="objaverse" aria-pressed="true">Objaverse <span>Era3D</span></button><button class="choice" data-dataset="gso" aria-pressed="false">GSO <span>Wonder3D</span></button><button class="choice" data-dataset="omni" aria-pressed="false">OmniObject3D <span>Era3D</span></button></div>
     <figure class="paper-figure"><button id="dataset-zoom" class="zoom" data-zoom="static/images/objaverse.png" data-description="Objaverse · Era3D with combined guidance" aria-label="Enlarge multi-view gallery"><img id="dataset-image" src="static/images/objaverse.png" alt="Four Objaverse examples: input followed by six colour views and six normal maps generated by Era3D with combined guidance." loading="lazy"></button><figcaption id="dataset-caption" aria-live="polite">Objaverse · Era3D + combined guidance. Input image at left; generated colour views above their corresponding normal maps. Click the image to inspect details.</figcaption></figure></div>
   </section>
-
-  <section class="section wrap" id="resources" aria-labelledby="resources-title">
-    <p class="eyebrow">06 / RESOURCES</p><h2 id="resources-title">Resources and credits.</h2>
-    <div class="resource-grid">
-      <article><h3>Paper and code</h3><p>The paper and code are not public yet. Links and a citation entry will be added here once the final bibliographic details are available.</p></article>
-      <article><h3>Interactive 3D</h3><ul><li><a href="https://sketchfab.com/idea0907/collections/3f8664bfe9414ad69461e8f6b0f23a47" target="_blank" rel="noopener noreferrer">OPERA · Native 3D Flow Matching</a> (Sketchfab collection)</li><li><a href="https://sketchfab.com/idea0907/collections/p4g-era3d-4f3f6464097c4e16a16811222eb00636" target="_blank" rel="noopener noreferrer">OPERA · Era3D</a> (Sketchfab collection)</li><li><a href="https://ood-results.vercel.app/" target="_blank" rel="noopener noreferrer">Cross-domain results gallery</a></li><li><a href="https://smithsonian-supervisor-gallery.vercel.app/3d/" target="_blank" rel="noopener noreferrer">Method comparison gallery</a>, with matched cameras and surface normals</li></ul></article>
-      <article><h3>Data and models</h3><p>Benchmarks: GSO, OmniObject3D and Toys4K. Cross-domain collections: Smithsonian 3D, MedShapeNet, Medical Sketchfab and AntScan, each under its own licence; each gallery object names its source. Backbones: Era3D and TRELLIS.2. Perception models: VGGT and DINOv3 for flow matching; Depth Anything V2, DINO features and a Caption-T5 target for diffusion. External methods: ReconViaGen and Hi3DGen, run from their official releases.</p></article>
-    </div>
-  </section>
 </main>
-<footer class="wrap"><a class="wordmark" href="#">OPERA<span class="mark">✳</span></a><p>Learning Perceptual Alignment to Guide Single-Image 3D Generation</p><span>Anonymous supplementary website · Selected results</span></footer>
+<footer class="wrap"><a class="wordmark" href="#">OPERA<span class="mark">✳</span></a><p>Learning Perceptual Alignment to Guide Single-Image 3D Generation</p><span>Project page · Selected results</span></footer>
 <button class="to-top" type="button" aria-label="Back to top">↑</button>
 <dialog id="lightbox" aria-label="Enlarged research figure"><div class="lightbox-bar"><p id="lightbox-title"></p><button id="close-lightbox" autofocus aria-label="Close enlarged figure">Close ×</button></div><img id="lightbox-image" alt=""></dialog>
 </body>
