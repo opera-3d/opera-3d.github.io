@@ -170,3 +170,5 @@ html{scroll-padding-top:74px}
 @media(min-width:1001px){.explain>.explain-copy{position:sticky;top:86px}}
 /* phones: justified text leaves wide gaps in narrow columns */
 @media(max-width:760px){p:not(.eyebrow):not(.method-ending),.paper-figure>figcaption{text-align:left;hyphens:none}}
+/* short paragraphs beside a section heading: justified text left wide gaps between words */
+.section .section-head>p,.explore .section-head>p{text-align:left;hyphens:none}

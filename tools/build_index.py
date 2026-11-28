@@ -35,17 +35,6 @@ GENERAL = ('<p class="kicker">General framework</p><h3>A single input image serv
                ('disc', 'Update the latent', 'OPERA uses the gradient of the discrepancy to update the latent. Each gradient is normalised separately and scaled by its guidance strength.'),
                ('backbone', 'Sampler step', 'From the updated state, the backbone takes a denoising step for multiview diffusion or an Euler step for native 3D flow matching.')])
            + '<p class="after">After sampling, the diffusion pipeline reconstructs a surface from the generated views, while the flow pipeline decodes its 3D latents into an object.</p>')
-PARADIGMS = (
-    '<article><p class="kicker">Native 3D flow matching · TRELLIS.2</p><h3>Velocity guidance for sequential flows</h3>'
-    '<p class="lead">Given a single image, TRELLIS.2 generates an object’s sparse structure, shape, and material in sequence. OPERA guides the structure and material stages; the shape stage is unguided.</p>'
-    '<ul><li><strong>Structure guidance</strong> uses geometric features from VGGT. The structure decoder then produces the layout on which the shape stage generates geometry.</li>'
-    '<li><strong>Material guidance</strong> uses DINOv3 features that describe the appearance and arrangement of object parts, optionally with an input-view RGB discrepancy. Geometry stays fixed during material sampling.</li>'
-    '<li><strong>Guided sampling.</strong> The backbone evaluates its velocity at the updated latent and takes the Euler step. Structure + Material enables both stages without joint retraining.</li></ul></article>'
-    '<article><p class="kicker">Multiview diffusion · Era3D</p><h3>Gradient-based denoising guidance across views</h3>'
-    '<p class="lead">Given a single image of an object, Era3D jointly generates multiple views for surface reconstruction. OPERA trains a GPAM to predict each perceptual target from intermediate U-Net features across views.</p>'
-    '<ul><li><strong>Perceptual targets.</strong> Spatial DINO and depth targets are compared pointwise in the input-aligned view and structurally in neighbouring views; a Caption-T5 target describes the object as a whole.</li>'
-    '<li><strong>GPAM.</strong> Feature Aggregation combines U-Net activations into a compact multiview representation, and Perception Mapping projects it into the target space.</li>'
-    '<li><strong>Guided sampling.</strong> The gradient of the discrepancy updates the joint latent before the next denoising step. After the final step, the generated views pass to surface reconstruction.</li></ul></article>')
 COMPONENTS_FLOW = ('<p class="kicker">TRELLIS.2</p><h3>Structure and Material guidance improve complementary aspects of instance fidelity.</h3>'
                    '<p><strong>Structure</strong> guidance acts on the sparse layout, on which the shape stage then generates geometry.</p>'
                    '<p><strong>Material</strong> guidance changes appearance on fixed geometry.</p>'
@@ -83,7 +72,7 @@ html = f'''<!doctype html>
   <meta name="color-scheme" content="light">
   <title>OPERA · Learning Perceptual Alignment to Guide Single-Image 3D Generation</title>
   <link rel="icon" href="static/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="static/style.css?v=20261128a">
+  <link rel="stylesheet" href="static/style.css?v=20261128b">
   <script src="static/app.js?v=20261117" defer></script>
   <script src="static/gallery.js?v=20261119b" defer></script>
   <script src="static/motion.js?v=20261128a" defer></script>
@@ -115,12 +104,8 @@ html = f'''<!doctype html>
   </section>
 
   <section class="section wrap" id="method" aria-labelledby="method-title">
-    <div class="section-head"><div><p class="eyebrow">02 / OUR APPROACH</p><h2 id="method-title">Let perception guide generation.</h2></div><p>A common alignment principle for diffusion and flow-matching models, without modifying or fine-tuning the pretrained generators.</p></div>
+    <div class="section-head"><div><p class="eyebrow">02 / OUR APPROACH</p><h2 id="method-title">Let perception guide generation.</h2></div></div>
     {explain(fig('fig05_unified_v2.webp', 2900, 1725, 'Method overview: a perception model computes a fixed target from the input image; GPAM predicts that target from the features of the generative backbone; the perceptual discrepancy gives a state gradient that updates the sampling state before the sampler continues.', '<strong>Perceptual alignment and guidance in OPERA.</strong> Figure 3 of the paper.', 'Figure 3 · Perceptual alignment and guidance in OPERA', 'framework-figure'), GENERAL)}
-    <h3 class="sub">Perceptual targets and training</h3>
-    <div class="method-cards"><article><span class="step">Geometric perception</span><h3>Shape and spatial organisation</h3><p>Geometric knowledge relates image content to the shape and spatial organisation of the depicted object. Depth Anything V2 features serve as depth targets, and VGGT features as geometry-aware targets for native 3D generation.</p></article><article><span class="step">Semantic perception</span><h3>Identity, parts and their organisation</h3><p>Semantic cues describe object identity, parts, and their visual organisation. DINOv2 and DINOv3 patch features form targets for local visual content and its arrangement. For multiview diffusion, a caption encoded by T5 (Caption-T5) also describes the object as a whole.</p></article><article><span class="step">Efficient adaptation</span><h3>Only the alignment modules are trained</h3><p>GPAMs are trained on 1,000 Objaverse objects while the generative backbones and perception models remain frozen. Independently trained structure and material modules can be combined without joint retraining, and trained modules can be reused across target domains and datasets.</p></article></div>
-    <h3 class="sub">Two generative paradigms</h3>
-    <div class="paradigm-grid">{PARADIGMS}</div>
   </section>
 
   <section class="section gallery-section explore" id="explore" aria-labelledby="explore-title">

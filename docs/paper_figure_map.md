@@ -68,7 +68,7 @@ The paper has 14 figures in total; all 14 are exported.
 Owner decisions of 28 Nov 2026, in order:
 
 1. The method figures were replaced by owner-supplied PDFs (Canva exports of 27 Nov 2026): `1.pdf` general framework, `2.pdf` multiview diffusion, `3.pdf` native 3D flow matching.
-2. The Approach section then keeps **only the general framework diagram**; the diffusion and flow-matching diagrams are removed from the page, and the two paradigms are described in text.
+2. The Approach section then keeps **only the general framework diagram**; the diffusion and flow-matching diagrams are removed from the page. The text cards that briefly replaced them (perceptual targets, two paradigms) were also removed on the owner's instruction, so the section is the heading, the diagram and its numbered explanation.
 
 What is on the page now:
 
