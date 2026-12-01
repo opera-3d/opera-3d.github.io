@@ -1,3 +1,5 @@
+> **Superseded on 1 December 2026.** The code is public at https://github.com/opera-3d/OPERA (initial release: pretrained checkpoints and inference code for TRELLIS.2 and Era3D, checkpoints as release assets). The notes below describe the earlier private preparation and are kept for the record.
+
 # Code release status (inference only)
 
 Written 19 November 2026. Scope: part (2) of the owner's 19 November steering.

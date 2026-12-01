@@ -112,3 +112,7 @@ These override the corresponding lines above.
 - **Authors (28 Nov 2026):** the owner asked for the authors to be shown. Names and affiliations are those of the manuscript front matter, under the title; the navigation and footer say "Project page" instead of "Anonymous supplement". The corresponding author's e-mail address is not published. This supersedes the "no bibliographic data" line under Sources of truth; Paper and Code stay "coming soon".
 - **Explore 3D loads automatically (28 Nov 2026):** the viewers of the selected object load by themselves once the gallery is near the viewport, and again when another object or method is chosen; there is no load or unload button. The Diffusion tab starts the Era3D viewer the same way and frees the flow viewers. Visitors' browsers therefore contact Sketchfab without a click.
 - **Resources section removed (28 Nov 2026)** on the owner's instruction, with its navigation link. Per-object credit and source links remain in the gallery; the page no longer lists the Sketchfab collections, the other galleries or the dataset/model credits paragraph.
+
+## Amendment, 1 Dec 2026
+
+- **Code button:** links to the public repository https://github.com/opera-3d/OPERA (initial release: pretrained checkpoints and inference code). The Paper button stays "coming soon". Nothing else on the page changed.
